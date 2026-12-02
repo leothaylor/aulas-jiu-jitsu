@@ -212,6 +212,9 @@
       return { ga4Event: "click_whatsapp", clarityEvent: "click_whatsapp", metaEvent: "Contact" };
     }
     if (host === "docs.google.com" && path.includes("/forms/")) {
+      if (anchor.closest("#relatos")) {
+        return { ga4Event: "click_testimonial_form", clarityEvent: "click_testimonial_form" };
+      }
       return { ga4Event: "click_form", clarityEvent: "click_form", metaEvent: "FormOpen", metaCustom: true };
     }
     if (host.includes("google.com") && path.includes("/maps/")) {
